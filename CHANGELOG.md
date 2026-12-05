@@ -4,6 +4,11 @@
 
 ### Internal
 
+- The Dependabot configuration is gone (LS-69). It scheduled an `apm`
+  ecosystem Dependabot does not support and produced bot branches that did not
+  match how this repository moves dependencies; updates are tracked by the
+  "Dependency upgrades" epic instead, and the README and `SECURITY.md` no longer
+  claim otherwise.
 - The supply-chain gate ignores `RUSTSEC-2026-0620` (LS-70). It flags
   `curve25519-dalek` 4.1.3, which `age` pins through `x25519-dalek` 2.0.1;
   the first fixed release is 5.1.0, which that `x25519-dalek` cannot use.

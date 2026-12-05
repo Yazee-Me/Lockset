@@ -93,7 +93,8 @@ private key appears in the image history.
   workspace pins a stable toolchain. Revisit both when `age` updates.
   Unmaintained-crate advisories: the transitive zbus/zvariant set behind the
   Linux keychain and a build-time i18n helper in `age`.
-- Dependabot opens grouped updates for cargo, the fuzz crate, and the actions.
+- Dependency updates are applied by hand and tracked by the "Dependency
+  upgrades" epic; the repository carries no update bot configuration.
 
 ## Out of scope
 

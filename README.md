@@ -136,7 +136,6 @@ Beyond the gate, the suite pins the behavior that matters:
   canonicalization, dotenv names/values, sops-config no-op rendering, and the
   config parser; `fuzz/` holds libFuzzer targets for the same parsers, run in
   CI on every parser change and nightly (`mise run fuzz` locally).
-- `.github/dependabot.yml` opens grouped cargo and GitHub Actions updates.
 
 CI runs the same commands. Every pull request runs the workspace tests on Linux
 and Windows with `--locked`, formatting, clippy, and docs, `cargo deny check`

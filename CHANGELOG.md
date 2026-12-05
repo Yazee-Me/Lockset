@@ -4,6 +4,12 @@
 
 ### Internal
 
+- The supply-chain gate ignores `RUSTSEC-2026-0620` (LS-70). It flags
+  `curve25519-dalek` 4.1.3, which `age` pins through `x25519-dalek` 2.0.1;
+  the first fixed release is 5.1.0, which that `x25519-dalek` cannot use.
+  The affected AVX-512 backend needs a nightly build and x-only multiplication
+  is unaffected, so the gate stays green with the reason recorded in
+  `deny.toml`, `.cargo/audit.toml`, and `SECURITY.md`.
 - CI spends its runner minutes on the pull-request gate (LS-54): Linux and
   Windows tests, lint, advisories, end-to-end, MSRV, packaging, and the
   no-keyring build still run on every pull request. The macOS test and

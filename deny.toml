@@ -9,6 +9,12 @@ ignore = [
     # P-256 support age uses for plugin/PIV identities, which lockset does not
     # expose (x25519 identities only); re-evaluate when age updates.
     { id = "RUSTSEC-2026-0387", reason = "no fixed upgrade: age 0.12 pins crypto-bigint 0.5 via elliptic-curve; reachable only through P-256 paths lockset does not expose" },
+    # curve25519-dalek 4.1.3's AVX-512 scalar multiplication is wrong for
+    # attacker-chosen Edwards/Ristretto points; 5.1.0 is the first fixed
+    # release, and age 0.12 pins x25519-dalek 2.0.1, which requires
+    # curve25519-dalek ^4. For 4.x the backend is nightly-only and lockset
+    # builds on stable; x-only multiplication is unaffected.
+    { id = "RUSTSEC-2026-0620", reason = "no fixed upgrade: age 0.12 pins x25519-dalek 2.0.1 requiring curve25519-dalek ^4, fixed only in 5.1.0; the 4.x AVX-512 backend needs a nightly build, and lockset's x-only multiplication is unaffected" },
     # Unmaintained crates that arrive transitively through dependencies with no
     # maintained alternative on our side yet.
     { id = "RUSTSEC-2026-0370", reason = "zvariant is transitively unmaintained via keyring/zBus on Linux; no upgrade path" },

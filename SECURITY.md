@@ -85,8 +85,12 @@ private key appears in the image history.
 - `cargo deny check` (licenses, bans, sources, advisories) and `cargo audit` run
   in CI; the policy lives in `deny.toml` and `.cargo/audit.toml`.
 - Ignored advisories are listed with a reason and a condition for revisiting.
-  Vulnerability advisories: one (a P-256 timing issue in `age`'s pinned
-  `crypto-bigint`, which lockset's x25519-only identity support does not reach).
+  Vulnerability advisories: two. A P-256 timing issue in `age`'s pinned
+  `crypto-bigint`, and a scalar-multiplication bug in `curve25519-dalek` 4.1.3's
+  AVX-512 backend (fixed in 5.1.0, which the `x25519-dalek` 2.0.1 that `age`
+  requires cannot use). Neither is reachable from lockset: identities are
+  x25519-only, and the 4.x AVX-512 backend needs a nightly build while the
+  workspace pins a stable toolchain. Revisit both when `age` updates.
   Unmaintained-crate advisories: the transitive zbus/zvariant set behind the
   Linux keychain and a build-time i18n helper in `age`.
 - Dependabot opens grouped updates for cargo, the fuzz crate, and the actions.
